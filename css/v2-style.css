@@ -1,0 +1,230 @@
+/* Imports */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Prompt&display=swap');
+@import url('https://fonts.googleapis.com/css?family=Ubuntu');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap');
+
+/* Universal */
+
+:root {
+    --btn-primClr: #ff005a;
+    --btn-hovClr: #8400ff;
+    --bg-clr: #0f151c;
+    --gen-font: 'Oswald', sans-serif;
+    --quote-font: 'Prompt', sans-serif;
+    --header-font: 'Pacifico', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Terminal Window */
+
+#container {  
+    display: flex;  
+    justify-content: center;  
+    align-items: center;  
+    height: 100vh;
+} 
+
+#terminal {  
+    width: 100%; 
+    height: 100%;
+}
+
+#terminal-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    width: 100%;  
+    height: 30px;  
+    align-items: center;
+    box-sizing: border-box;
+    background: linear-gradient(#504b45 0%,#3c3b37 100%);
+} 
+
+#bar-btns {
+    display: flex;  
+    align-items: center;
+} 
+
+.bar-btn {
+    display: inherit;
+    justify-content: center;  
+    align-items: center;  
+    padding: 0;
+    font-size: 16px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: #000;
+    border: none;
+    background: linear-gradient(#7d7871 0%, #595953 100%);  
+}
+
+.bar-btn:hover { cursor: pointer; }
+.bar-btn:focus { outline: none; }
+
+#bar-btn-exit { 
+    margin-left: auto;
+    width: 40px;
+    height: 100%;
+    background: #dc514a;
+    transition: background 0.1s ease-in-out;
+    color: #fff;
+    font-size: 20px;
+}
+
+#bar-btn-exit:hover {
+    background: #cf3028;
+}
+
+#bar-title {   
+    color: #d5d0ce;  
+    margin-left: 6px;  
+    font-size: 14px;  
+    line-height: 15px;
+} 
+
+#terminal-body { 
+    font-family: 'Ubuntu Mono';  
+    height: 100%;
+    overflow: scroll;
+}
+
+#scroll { background-color: #111; }
+
+
+/* Elements */
+
+/* Get rid of scrollbar */
+::-webkit-scrollbar { display: none; }
+
+html { font-size: 16px; }
+
+body { 
+    background-color: var(--bg-clr); 
+    font-family: Ubuntu;
+}
+
+a.btn {
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    display: inline;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    color: var(--btn-primClr);
+    text-decoration: none;
+    border: 2px solid;
+    background: transparent;
+    padding: 0.625rem 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: 0.2s all;
+    border-radius: 10px;
+}
+
+a.btn:hover { 
+    color: var(--btn-hovClr);
+    background-color: transparent;
+}
+
+h1, h2, h3, 
+h4, h5, h6, input, text {
+    font-family: var(--gen-font);
+    font-weight: 500;
+}
+
+p { font-size: 2.5rem; }
+
+/* Classes */
+
+.btn-wrapper {
+    align-items: center;
+    justify-content: center;
+}
+
+.title, text { font-family: var(--header-font); }
+
+.motto {
+    font-family: var(--quote-font);
+    font-size: 1.25rem;
+}
+
+.copyleft {
+    display: inline-block;
+    transform: rotateY(180deg);
+}
+
+/* Center Animation */
+
+.wrapper { 
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper .static-text {
+    color: #fff;
+    font-size: 3.75rem;
+    font-weight: 400;
+}
+
+.dynamic-text li span {
+    /* Gradient */
+    background: linear-gradient(-45deg, #7e57c2, #6200ea, #283593, #1a237e);
+    line-height: 1;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.dynamic-text {
+    height: 5.625rem; /* fixed height of one line */
+    overflow: hidden;
+    position: relative;
+}
+
+.dynamic-list {
+    transition: transform 0.3s ease-in-out;
+}
+
+.dynamic-list li {
+    list-style: none;
+    color: var(--btn-hovClr);
+    font-size: 3.75rem;
+    font-weight: 500;
+    top: 0;
+    position: relative;
+}
+
+/* Keep your wipe effect */
+.dynamic-list li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    height: 100%;
+    width: 100%;
+    background-color: #111;
+    border-left: 0.125rem solid var(--btn-primClr);
+    animation: typing 3.25s ease-in-out infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dynamic-list a.brackets { color: #fff; }
+
+/* Keyframes */
+
+@keyframes typing {
+    0%   { left: 90%; }
+    49%  { left: 5%; }
+    51%  { left: 5%; }
+    100% { left: 90%; }
+}

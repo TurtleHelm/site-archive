@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <link rel="shortcut icon" type="image/x-icon" href='./media/images/icon.ico'>
+        <title>Admin Console</title>
+
+        <link rel='stylesheet' href='css/index.css'>
+    </head>
+    
+    <body>
+        <main id="container">
+            <div id="terminal">
+                <section id="terminal-bar">
+                    <p id="bar-title">user@terminal: ~</p>        
+                
+                    <div id="bar-btns">
+                        <a class="bar-btn" id="bar-btn-exit" href='https://turtlehelm.github.io'>
+                            &#10005;
+                        </a>
+                    </div>
+                </section>
+                
+                <!-- Terminal Body --> 
+                <section id="terminal-body">
+
+                    <span class='terminal-style-txt'>
+                        Command List<br>
+                        2021:&nbsp;&nbsp;&nbsp;&nbsp; BACKTRACK V1<br>
+                        2022:&nbsp;&nbsp;&nbsp;&nbsp; BACKTRACK V2<br>
+                        Learning: AH_COMPSCI<br>
+                        Databank: INIT DUMP<br><br>
+                    </span>
+
+                    <div id="terminal-prompt">
+                        <span class="terminal-prompt-user">user@terminal:</span>
+                        <span class="terminal-prompt-location">~</span>
+                        <span class="terminal-prompt-bling">$&nbsp;</span>
+                        <span id='terminal-text'></span>
+                        <br>
+                        <span id="terminal-prompt-cursor"></span>
+                    </div>        
+                
+                    <span id='terminal-output'></span>
+                </section>
+            </div>    
+        </main>
+
+        <script src='./js/index.js'></script>
+    </body>
+</html>
